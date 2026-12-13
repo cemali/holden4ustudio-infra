@@ -29,3 +29,20 @@ terraform apply tfplan
 - State: `gs://holden4ustudio-pos-482113-tfstate/gcp-prod` (private, versioned, locked during runs). Never commit `*.tfstate`.
 - The cluster and static IP have `prevent_destroy`; a plan that would replace them fails instead.
 - Apply only when the plan shows **0 to destroy** and nothing "must be replaced".
+
+## CI (`.github/workflows/terraform-ci.yml`)
+Runs on every push/PR to `main`, with **no cloud credentials**:
+| Job | Checks |
+|---|---|
+| fmt + validate | `terraform fmt -check -recursive`, `terraform validate` (init with `-backend=false`) |
+| tflint | `.tflint.hcl`: terraform `recommended` preset + Google ruleset |
+| trivy IaC scan | `trivy config` → Security tab (all severities); HIGH/CRITICAL gate is report-only until `TRIVY_EXIT_CODE: "1"` |
+
+All actions are pinned to commit SHAs; Dependabot (7-day cooldown) proposes updates for actions and providers.
+Accepted Trivy findings go in `.trivyignore` with a reason and date.
+
+The lock file must include Linux hashes for CI:
+```bash
+cd envs/gcp-prod
+terraform providers lock -platform=windows_amd64 -platform=linux_amd64
+```

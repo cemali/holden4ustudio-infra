@@ -1,0 +1,4 @@
+# Accepted Trivy IaC findings. One ID per line, each with a reason and date.
+# Add entries only after reviewing the finding in the Security tab.
+# Example:
+# AVD-GCP-0000  # reason ... (2026-12-13)
