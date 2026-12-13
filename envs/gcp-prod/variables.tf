@@ -1,0 +1,39 @@
+variable "project_id" {
+  description = "Google Cloud project ID."
+  type        = string
+}
+
+variable "region" {
+  description = "Default region."
+  type        = string
+}
+
+variable "cluster_name" {
+  description = "GKE Autopilot cluster name."
+  type        = string
+}
+
+variable "static_ip_name" {
+  description = "Global static IP name used by the POS Ingress."
+  type        = string
+}
+
+variable "iap_members" {
+  description = "Principals allowed through IAP to the POS."
+  type        = list(string)
+}
+
+variable "monthly_budget" {
+  description = "Monthly budget amount (billing account currency) for alerts."
+  type        = number
+}
+
+variable "billing_account" {
+  description = "Billing account ID that pays for the project (format XXXXXX-XXXXXX-XXXXXX)."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9A-F]{6}-[0-9A-F]{6}-[0-9A-F]{6}$", var.billing_account))
+    error_message = "billing_account must look like 01B424-70DD16-A99C80 (no billingAccounts/ prefix)."
+  }
+}

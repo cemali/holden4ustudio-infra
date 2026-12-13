@@ -1,0 +1,18 @@
+# Terraform working files and state (state lives in the GCS bucket, never in Git)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Credentials must never be committed
+*.json
+!**/package.json
+.env
+*.zip
+# NOTE: .terraform.lock.hcl IS committed (pins provider checksums)
