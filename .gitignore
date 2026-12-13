@@ -15,4 +15,8 @@ override.tf.json
 !**/package.json
 .env
 *.zip
+# mystuff
+matt*.*
+mh*.*
+*.txt
 # NOTE: .terraform.lock.hcl IS committed (pins provider checksums)

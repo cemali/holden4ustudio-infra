@@ -1,4 +1,5 @@
 # Non-secret settings for the GCP production environment.
+
 project_id     = "holden4ustudio-pos-482113"
 region         = "us-central1"
 cluster_name   = "pos-cluster"
@@ -13,3 +14,8 @@ monthly_budget = 50
 
 # Billing account that pays for this project (an ID, not a secret).
 billing_account = "01B424-70DD16-A99C80"
+
+# Argo CD (round 2). Bump these deliberately; read the chart changelog first.
+argocd_chart_version      = "10.20.9" # Argo CD v3.6.6
+argocd_apps_chart_version = "2.0.10"
+gitops_repo_url           = "https://github.com/cemali/holden4ustudio-POS-gitops.git"

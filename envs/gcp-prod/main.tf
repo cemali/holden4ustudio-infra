@@ -49,3 +49,39 @@ module "budget" {
 
   depends_on = [module.services]
 }
+
+module "argocd" {
+  source = "../../modules/k8s/argocd"
+
+  chart_version      = var.argocd_chart_version
+  apps_chart_version = var.argocd_apps_chart_version
+
+  # Same Application that was applied by hand from the GitOps repo
+  # (argocd/pos-server-app.yaml). No finalizer: deleting the Application
+  # never deletes the running POS.
+  applications = {
+    pos-server = {
+      namespace = "argocd"
+      project   = "default"
+      source = {
+        repoURL        = var.gitops_repo_url
+        targetRevision = "main"
+        path           = "apps/pos-server"
+      }
+      destination = {
+        server    = "https://kubernetes.default.svc"
+        namespace = "pos"
+      }
+      syncPolicy = {
+        automated = {
+          enabled  = true
+          prune    = true
+          selfHeal = true
+        }
+        syncOptions = ["CreateNamespace=true"]
+      }
+    }
+  }
+
+  depends_on = [module.gke]
+}

@@ -5,12 +5,12 @@ Terraform for the holden4ustudio POS platform.
 | Path | What |
 |---|---|
 | `modules/gcp/*` | Reusable GCP modules: APIs, GKE Autopilot, static IP, IAP access, budget |
+| `modules/k8s/argocd` | Cloud-neutral: Argo CD via Helm + its Applications (works on GKE/EKS/AKS) |
 | `modules/aws/`, `modules/azure/` | Planned: same jobs on EKS / AKS |
 | `envs/gcp-prod` | Live GCP environment (project `holden4ustudio-pos-482113`) |
 
 ## Not managed here (on purpose)
-- **App deployment**: Argo CD + `cemali/holden4ustudio-POS-gitops` (Ingress, cert, IAP BackendConfig live there).
-- **Argo CD install**: round 2 (Helm).
+- **App deployment**: Argo CD deploys `cemali/holden4ustudio-POS-gitops` (Ingress, cert, IAP BackendConfig live there). Terraform only installs Argo CD and declares the `pos-server` Application.
 - **GoDaddy DNS** A record `pos` → `pos_ip_address` output.
 - **IAP OAuth client** (Google deprecated the API to create it) and the `pos/pos-iap-oauth` Kubernetes secret.
 

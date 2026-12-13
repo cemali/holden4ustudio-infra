@@ -18,3 +18,11 @@ output "iap_members" {
 output "enabled_services" {
   value = module.services.enabled_services
 }
+
+output "argocd_ui" {
+  value = module.argocd.ui_command
+}
+
+output "argocd_initial_password_command" {
+  value = module.argocd.initial_password_command
+}

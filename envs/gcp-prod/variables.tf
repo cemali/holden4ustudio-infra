@@ -37,3 +37,18 @@ variable "billing_account" {
     error_message = "billing_account must look like 01B424-70DD16-A99C80 (no billingAccounts/ prefix)."
   }
 }
+
+variable "argocd_chart_version" {
+  description = "argo-cd Helm chart version."
+  type        = string
+}
+
+variable "argocd_apps_chart_version" {
+  description = "argocd-apps Helm chart version."
+  type        = string
+}
+
+variable "gitops_repo_url" {
+  description = "Git repository Argo CD deploys from."
+  type        = string
+}
