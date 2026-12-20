@@ -1,4 +1,23 @@
-# Accepted Trivy IaC findings. One ID per line, each with a reason and date.
-# Add entries only after reviewing the finding in the Security tab.
-# Example:
-# AVD-GCP-0000  # reason ... (2026-12-13)
+# Accepted Trivy IaC findings. Each entry: ID, reason, date. Review when the
+# "hardened cluster" round (private nodes + Cloud NAT + minimal node SA) happens.
+# Both ID formats are listed so old and new Trivy versions match.
+
+# GCP-0049 IP aliasing: FALSE POSITIVE. Autopilot clusters are always VPC-native
+# (verified: ipAllocationPolicy.useIpAliases = True). Trivy only sees that the
+# imported config has no ip_allocation_policy block. (2026-12-13)
+GCP-0049
+AVD-GCP-0049
+
+# GCP-0059 private nodes: ACCEPTED RISK. Enabling private nodes requires Cloud NAT
+# so pods can still pull from GHCR and Argo CD can reach GitHub (extra cost).
+# App traffic only enters via the HTTPS load balancer + IAP. Planned for the
+# hardened-cluster round. (2026-12-13)
+GCP-0059
+AVD-GCP-0059
+
+# GCP-0050 default node service account: ACCEPTED RISK. Autopilot sets the node
+# service account at cluster creation; changing it may require a rebuild.
+# Planned for the hardened-cluster round with a least-privilege SA
+# (roles/container.defaultNodeServiceAccount). (2026-12-13)
+GCP-0050
+AVD-GCP-0050

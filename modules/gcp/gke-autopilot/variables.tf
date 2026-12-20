@@ -29,3 +29,21 @@ variable "deletion_protection" {
   type        = bool
   default     = true
 }
+
+variable "labels" {
+  description = "GCE resource labels for the cluster (lowercase keys/values)."
+  type        = map(string)
+  default     = {}
+}
+
+variable "enable_dns_endpoint" {
+  description = "Allow kubectl/Terraform through the IAM-protected DNS-based control plane endpoint."
+  type        = bool
+  default     = true
+}
+
+variable "enable_ip_endpoints" {
+  description = "Keep the IP-based control plane endpoints. Set false after switching clients to the DNS endpoint."
+  type        = bool
+  default     = true
+}

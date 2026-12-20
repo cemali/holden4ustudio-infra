@@ -20,6 +20,10 @@ module "gke" {
   project_id = var.project_id
   name       = var.cluster_name
   location   = var.region
+  labels     = var.labels
+
+  enable_dns_endpoint = true
+  enable_ip_endpoints = var.control_plane_access == "ip"
 
   depends_on = [module.services]
 }

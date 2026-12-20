@@ -52,3 +52,19 @@ variable "gitops_repo_url" {
   description = "Git repository Argo CD deploys from."
   type        = string
 }
+
+variable "control_plane_access" {
+  description = "How Terraform/kubectl reach the cluster API: \"ip\" (legacy public IP endpoint, DNS endpoint also on) or \"dns\" (DNS endpoint only; IP endpoints off)."
+  type        = string
+  default     = "ip"
+
+  validation {
+    condition     = contains(["ip", "dns"], var.control_plane_access)
+    error_message = "control_plane_access must be \"ip\" or \"dns\"."
+  }
+}
+
+variable "labels" {
+  description = "Labels applied to the cluster."
+  type        = map(string)
+}

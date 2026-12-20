@@ -19,3 +19,14 @@ billing_account = "01B424-70DD16-A99C80"
 argocd_chart_version      = "10.20.9" # Argo CD v3.6.6
 argocd_apps_chart_version = "2.0.10"
 gitops_repo_url           = "https://github.com/cemali/holden4ustudio-POS-gitops.git"
+
+# Phase 1: "ip" (turns the DNS endpoint on, keeps the IP endpoint).
+# Phase 2: "dns" (after `get-credentials --dns-endpoint` works) turns the IP endpoint off.
+control_plane_access = "dns"
+
+labels = {
+  app        = "pos"
+  env        = "prod"
+  owner      = "holden4ustudio"
+  managed-by = "terraform"
+}

@@ -26,3 +26,7 @@ output "argocd_ui" {
 output "argocd_initial_password_command" {
   value = module.argocd.initial_password_command
 }
+
+output "control_plane_dns_endpoint" {
+  value = module.gke.dns_endpoint
+}
