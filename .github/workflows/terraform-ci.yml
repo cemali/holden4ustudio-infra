@@ -24,7 +24,7 @@ env:
   TRIVY_VERSION: "v0.70.0"
   # Report-only until the first findings are triaged; then set to "1" so
   # HIGH/CRITICAL misconfigurations fail the build.
-  TRIVY_EXIT_CODE: "0"
+  TRIVY_EXIT_CODE: "1"
 
 jobs:
   validate:

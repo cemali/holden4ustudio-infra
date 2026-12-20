@@ -21,3 +21,11 @@ AVD-GCP-0059
 # (roles/container.defaultNodeServiceAccount). (2026-12-13)
 GCP-0050
 AVD-GCP-0050
+
+# GCP-0061 master authorized networks: MITIGATED DIFFERENTLY. The IP-based
+# control plane endpoint is disabled (ip_endpoints_config.enabled = false);
+# access is only via the DNS-based endpoint, which Google IAM checks before
+# Kubernetes. Trivy's rule only checks authorized networks. Verified with
+# `gcloud container clusters describe` -> ipEndpoints False, DNS True. (2026-12-20)
+GCP-0061
+AVD-GCP-0061
