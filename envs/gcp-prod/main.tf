@@ -7,11 +7,15 @@ module "services" {
   project_id = var.project_id
   services = [
     "billingbudgets.googleapis.com",
+    "cloudbilling.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     "compute.googleapis.com",
     "container.googleapis.com",
+    "iam.googleapis.com",
+    "iamcredentials.googleapis.com",
     "iap.googleapis.com",
     "serviceusage.googleapis.com",
+    "sts.googleapis.com",
   ]
 }
 

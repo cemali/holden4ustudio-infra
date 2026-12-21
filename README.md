@@ -46,3 +46,12 @@ The lock file must include Linux hashes for CI:
 cd envs/gcp-prod
 terraform providers lock -platform=windows_amd64 -platform=linux_amd64
 ```
+
+## Drift check (`.github/workflows/terraform-plan.yml`)
+Read-only `terraform plan` against the live cloud, authenticated with **Workload Identity Federation** (no stored keys):
+- pull requests (not forks or Dependabot): shows what the change would do
+- push to `main`: warns if `main` is not applied yet
+- **nightly 05:17 Chicago: fails (and emails) if the cloud has drifted from the code**
+
+Access (`envs/gcp-prod/ci-access.tf`, `modules/gcp/github-wif`): pool restricted to this repo's numeric owner + repo IDs; service account `tf-plan` with read-only roles, state bucket objectViewer (plan runs `-lock=false`), billing viewer, and a Kubernetes Role that can only read Secrets in `argocd` (Helm's release records). CI never applies.
+Plan output in Actions logs is **public** (secret values are hidden by Terraform).

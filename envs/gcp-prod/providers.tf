@@ -26,3 +26,10 @@ provider "helm" {
     cluster_ca_certificate = local.use_dns_endpoint ? null : base64decode(module.gke.cluster_ca_certificate)
   }
 }
+
+# Same connection as the helm provider; used for the CI read-only RBAC.
+provider "kubernetes" {
+  host                   = local.use_dns_endpoint ? "https://${module.gke.dns_endpoint}" : "https://${module.gke.endpoint}"
+  token                  = data.google_client_config.current.access_token
+  cluster_ca_certificate = local.use_dns_endpoint ? null : base64decode(module.gke.cluster_ca_certificate)
+}

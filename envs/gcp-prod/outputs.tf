@@ -30,3 +30,11 @@ output "argocd_initial_password_command" {
 output "control_plane_dns_endpoint" {
   value = module.gke.dns_endpoint
 }
+
+output "ci_workload_identity_provider" {
+  value = module.github_wif.workload_identity_provider
+}
+
+output "ci_service_account" {
+  value = module.github_wif.service_account_email
+}

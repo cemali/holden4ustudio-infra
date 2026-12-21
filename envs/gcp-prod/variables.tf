@@ -68,3 +68,18 @@ variable "labels" {
   description = "Labels applied to the cluster."
   type        = map(string)
 }
+
+variable "github_owner_id" {
+  description = "Numeric ID of the GitHub account that owns the infra repo."
+  type        = string
+}
+
+variable "github_repository_id" {
+  description = "Numeric ID of the infra repo (the only repo allowed to use WIF)."
+  type        = string
+}
+
+variable "state_bucket" {
+  description = "Terraform state bucket (same as in versions.tf backend)."
+  type        = string
+}

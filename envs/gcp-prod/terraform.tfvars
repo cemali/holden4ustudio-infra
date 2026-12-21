@@ -30,3 +30,9 @@ labels = {
   owner      = "holden4ustudio"
   managed-by = "terraform"
 }
+
+# GitHub Actions -> Google Cloud (Workload Identity Federation) for CI plans.
+# Numeric IDs (not secrets): curl -s https://api.github.com/repos/cemali/holden4ustudio-infra
+github_owner_id      = "1254881"
+github_repository_id = "1494659725"
+state_bucket         = "holden4ustudio-pos-482113-tfstate"
